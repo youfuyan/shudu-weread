@@ -1,0 +1,11 @@
+Shudu Kindle K1 · 2026-12-20
+Modified from pengcw/weread2.koplugin v1.0.0 under AGPL-3.0-only.
+Source and build recipe: https://github.com/youfuyan/shudu-weread/tree/kindle-k1
+
+Shared changes: shelf selection, two-worker queue, staged EPUB output, metadata
+handling and translations in weread/lib/{batch,batch_worker,book_store,downloader,i18n}.lua
+and weread/ui/{batch,library,library_view}.lua.
+Kindle changes: login state, QR repaint and pending progress handling in
+weread/lib/{qr_login,progress_sync}.lua and weread/ui/{common,menu}.lua.
+Shudu supplies installation notes and a separate build identifier.
+Upstream components, copyright notices and licenses remain in this distribution.

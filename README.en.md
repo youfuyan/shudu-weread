@@ -1,14 +1,34 @@
 # Shudu · WeRead to Kindle
 
-[中文说明](README.md) · [Download ZIP](https://github.com/youfuyan/shudu-weread/archive/refs/heads/main.zip) · [Test runs](https://github.com/youfuyan/shudu-weread/actions)
+[中文说明](README.md) · [Kindle plugin K1](https://github.com/youfuyan/shudu-weread/releases/download/kindle-k1/weread.koplugin-shudu-k1.zip) · [Desktop source ZIP](https://github.com/youfuyan/shudu-weread/archive/refs/heads/main.zip) · [Test runs](https://github.com/youfuyan/shudu-weread/actions)
 
 Shudu runs a Chinese-language web interface on your computer. Sign in by QR code, select books from your WeRead shelf, track up to two simultaneous downloads and copy verified EPUBs to the WeRead local shelf in KOReader. The reader runs in the background.
+
+## Kindle plugin
+
+K1 runs independently on a Kindle with KOReader already installed. You only need a computer to extract and copy the plugin. It supports individual books, multi-selection and two concurrent downloads. It also restores the QR sign-in option when a session expires, repaints the entire QR screen and keeps a pending reading position if an upload requires a new login.
+
+### Install
+
+1. Download [weread.koplugin-shudu-k1.zip](https://github.com/youfuyan/shudu-weread/releases/download/kindle-k1/weread.koplugin-shudu-k1.zip) and extract it on your computer. GitHub's automatic source archives contain the build inputs. The [SHA-256 file](https://github.com/youfuyan/shudu-weread/releases/download/kindle-k1/weread.koplugin-shudu-k1.zip.sha256) is available for verification.
+2. Exit KOReader completely and connect the Kindle by USB. Copy the extracted **weread.koplugin** folder into `koreader/plugins/`. Check that `koreader/plugins/weread.koplugin/main.lua` exists without an extra folder level. If you already have the plugin, follow the upgrade steps below first.
+3. Eject the device safely, start KOReader and connect to Wi-Fi. Enable WeRead Skill in the phone app under **Me → Settings → WeRead Skill → Get API Key**. On the Kindle choose **Tools → WeRead → QR code login** and scan with WeChat.
+4. Try **Bookshelf → Books → Multi-select**. Open a book and select **Sync progress now**. Check both percentages before resolving conflicts. Choose **Keep KOReader progress** to upload your Kindle position or **Use WeRead progress** to apply the cloud position.
+
+### Upgrade or roll back
+
+1. Let downloads and sync finish. Exit KOReader, connect USB and make a private backup of the old plugin folder, `koreader/settings/weread.lua`, `koreader/settings/collection.lua`, any corresponding `.old` files, `koreader/weread/`, custom cache directories and reading sidecars. Settings may contain credentials.
+2. Move the old plugin outside the plugins directory. Copy the complete new folder into its place. Keep settings, databases, books and reading state intact. Verify that `SHUDU-VERSION.txt` reads `Shudu Kindle K1`. The built-in version still identifies upstream v1.0.0.
+3. Eject the Kindle, reopen KOReader and check **Local bookshelf**. If the cookie is missing, sign in again through **Settings → Account management → QR code login**, using the same account. Retry sync on the original book.
+4. To roll back, exit KOReader and swap the plugin folder for your backup. Keep the latest personal data. Get future builds from [Shudu Releases](https://github.com/youfuyan/shudu-weread/releases). The built-in updater follows upstream and can replace Shudu modifications. Desktop upgrades leave the Kindle installation alone.
+
+## Desktop companion
 
 ![Shudu with fictional sample books and a mock USB volume](docs/preview.png)
 
 ## Run from source
 
-Download and extract the ZIP or run `git clone https://github.com/youfuyan/shudu-weread.git`. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for your CPU. Use a terminal in the folder containing `Shudu.csproj`. First launch downloads version-pinned, SHA-256 verified [dependencies](THIRD_PARTY.md). Keep the launcher running while using the browser.
+Download and extract the [desktop source ZIP](https://github.com/youfuyan/shudu-weread/archive/refs/heads/main.zip) or run `git clone https://github.com/youfuyan/shudu-weread.git`. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for your CPU. Use a terminal in the folder containing `Shudu.csproj`. First launch downloads version-pinned, SHA-256 verified [dependencies](THIRD_PARTY.md). Keep the launcher running while using the browser.
 
 ### Windows
 
@@ -45,6 +65,8 @@ USB sync validates the copy and updates book metadata, the WeRead book table and
 | `dotnet run -c Release -- --smoke` | Real headless KOReader with synthetic service responses, parallel jobs, a controlled failure and mock USB registration |
 | `dotnet run -c Release -- --prepare` | Fetch and verify worker assets in the normal profile without launching the UI |
 
-The host in `src/` controls a single worker through inherited pipes. `web/` contains static HTML, inline CSS and JavaScript. The code in `worker/` translates commands and progress reports. `overlay/` contains the desktop plugin changes. The catalogue build script is optional and requires Node.js. The CI workflow checks the host on Windows and macOS, and exercises the Linux Docker worker on amd64 and arm64. No real account or Kindle is required for tests.
+The host in `src/` controls a single worker through inherited pipes. `web/` contains static HTML, inline CSS and JavaScript. The code in `worker/` translates commands and progress reports. `overlay/` contains the shared batch changes. The catalogue build script is optional and requires Node.js. The CI workflow checks the host on Windows and macOS, and exercises the Linux Docker worker on amd64 and arm64. No real account or Kindle is required for tests.
+
+Use Python 3.10+ to run `python3 kindle/build.py` from the repository root. It verifies the pinned upstream archive and applies the shared modules and `kindle/overlay/` to produce a complete ZIP and checksum in `dist/kindle/`. For offline builds pass `--upstream path/to/weread.koplugin-v1.0.0.zip`. On Linux or WSL, run `bash kindle/test.sh /path/to/squashfs-root/usr/lib/koreader` with the extracted KOReader v2026.07.1 Linux x64 AppImage. The [Kindle workflow](.github/workflows/kindle.yml) tests the resulting ZIP before publishing tagged releases.
 
 Licensed under [AGPL-3.0-only](LICENSE). See [component credits and checksums](THIRD_PARTY.md).

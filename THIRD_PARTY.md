@@ -1,12 +1,13 @@
 # Components and modifications
 
-Shudu is an independent desktop companion. It is unaffiliated with Tencent, WeRead, Amazon, KOReader and Project Gutenberg. Product names belong to their respective owners.
+Shudu includes an independent desktop companion and a Kindle plugin distribution. It is unaffiliated with Tencent, WeRead, Amazon, KOReader and Project Gutenberg. Product names belong to their respective owners.
 
 ## Source in this repository
 
 * Shudu host, local web UI, reader bridge, tests and build scripts are provided under [AGPL-3.0-only](LICENSE).
 * The Lua overlay derives from [pengcw/weread2.koplugin v1.0.0](https://github.com/pengcw/weread2.koplugin/releases/tag/v1.0.0), based on [finlater/weread.koplugin](https://github.com/finlater/weread.koplugin). The upstream copyright and license notice is preserved in [overlay/NOTICE](overlay/NOTICE). Please respect the upstream project's request to use the plugin for personal study and research.
-* Changes dated 2026-12-20 include the parent queue and forked workers in `lib/batch*.lua`, staged output and index handling in `lib/downloader.lua` and `lib/book_store.lua`, translations in `lib/i18n.lua` and batch selection in `ui/batch.lua`, `ui/library.lua` and `ui/library_view.lua`. This overlay is installed into the desktop profile only.
+* Changes dated 2026-12-20 include the parent queue and forked workers in `lib/batch*.lua`, staged output and index handling in `lib/downloader.lua` and `lib/book_store.lua`, translations in `lib/i18n.lua` and batch selection in `ui/batch.lua`, `ui/library.lua` and `ui/library_view.lua`. These eight files are shared by the desktop and Kindle builds.
+* The [Kindle overlay](kindle/NOTICE) adds four device-specific modules for login state, full-screen QR display and offline progress. [The packaging script](kindle/build.py) verifies the original v1.0.0 ZIP, applies both overlays and includes all Lua sources, notices, AGPL and font licenses in the installable ZIP. The Linux AppImage is used only by the desktop app and tests.
 * [Project Gutenberg catalogue metadata](https://www.gutenberg.org/ebooks/offline_catalogs.html) is used to build a compressed title index. The repository contains no book text from that collection. To refresh the index, download the [CSV feed](https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz) and run `node catalog/catalog.cjs pg_catalog.csv.gz`, then rebuild. The reader requests individual candidate editions through [mirrors](https://www.gutenberg.org/MIRRORS.ALL). Only use works you may read and transfer in your location.
 
 ## Downloaded separately at first run
