@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>3.0.0</Version>
+    <StartupObject>Desk</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs;tests/*.cs" />
+    <EmbeddedResource Include="web/index.html" LogicalName="page" />
+    <EmbeddedResource Include="web/desk.js" LogicalName="js" />
+    <EmbeddedResource Include="catalog/pg.tsv.gz" LogicalName="pg" />
+    <EmbeddedResource Include="worker/*;tests/*.lua;overlay/weread/*/*.lua;overlay/NOTICE" WithCulture="false">
+      <LogicalName>%(Identity)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
